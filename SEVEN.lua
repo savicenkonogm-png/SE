@@ -116,7 +116,7 @@ closeBtn.Parent = topBar
 
 local closeCorner = Instance.new("UICorner")
 closeCorner.CornerRadius = UDim.new(0, 8)
-closeCorner.Parent = closeBtn
+closeBtn.Parent = closeBtn
 
 local tabsBar = Instance.new("Frame")
 tabsBar.Name = "TabsBar"
@@ -348,6 +348,22 @@ listPad.PaddingLeft = UDim.new(0, 6)
 listPad.PaddingRight = UDim.new(0, 6)
 listPad.Parent = playersScroll
 
+local function isCharacterHidden(char)
+	if not char or not char:IsA("Model") then
+		return false
+	end
+	local marker = char:FindFirstChild("invisible")
+	if marker and marker:IsA("BoolValue") then
+		return marker.Value
+	end
+	for _, obj in ipairs(char:GetDescendants()) do
+		if obj:IsA("BasePart") and obj.Name ~= "HumanoidRootPart" and obj.Transparency < 0.95 then
+			return false
+		end
+	end
+	return true
+end
+
 local function killTargetPlayer(targetPlr)
 	if not targetPlr or not targetPlr.Character then return end
 	local char = targetPlr.Character
@@ -410,7 +426,8 @@ local function refreshPlayerList()
 			nameLbl.Size = UDim2.new(1, -78, 1, 0)
 			nameLbl.Position = UDim2.new(0, 10, 0, 0)
 			nameLbl.BackgroundTransparency = 1
-			nameLbl.Text = plr.DisplayName .. " (@" .. plr.Name .. ")"
+			local tag = isCharacterHidden(plr.Character) and " [INV]" or ""
+			nameLbl.Text = plr.DisplayName .. " (@" .. plr.Name .. ")" .. tag
 			nameLbl.TextColor3 = Color3.fromRGB(235, 240, 250)
 			nameLbl.TextSize = 12
 			nameLbl.Font = Enum.Font.GothamSemibold
