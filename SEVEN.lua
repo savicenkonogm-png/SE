@@ -2,11 +2,9 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
-local godRemote = ReplicatedStorage:WaitForChild("ToggleGodMode", 10)
 
 if playerGui:FindFirstChild("AdminCheatGui") then
 	playerGui.AdminCheatGui:Destroy()
@@ -117,7 +115,7 @@ closeBtn.Parent = topBar
 
 local closeCorner = Instance.new("UICorner")
 closeCorner.CornerRadius = UDim.new(0, 8)
-closeCorner.Parent = closeBtn
+closeBtn.Parent = closeBtn
 
 local contentFrame = Instance.new("Frame")
 contentFrame.Name = "Content"
@@ -323,10 +321,6 @@ laserBtn.MouseButton1Click:Connect(function()
 	updateToggleVisual(antiLaserEnabled, laserPill, laserStatus, laserStroke)
 	applyAntiLaserWorld(antiLaserEnabled)
 
-	if godRemote then
-		godRemote:FireServer(antiLaserEnabled)
-	end
-
 	local char = player.Character
 	if char then
 		local hum = char:FindFirstChildOfClass("Humanoid")
@@ -469,9 +463,6 @@ closeBtn.MouseButton1Click:Connect(function()
 	antiLaserEnabled = false
 	flyEnabled = false
 	applyAntiLaserWorld(false)
-	if godRemote then
-		godRemote:FireServer(false)
-	end
 	stopFly()
 	screenGui:Destroy()
 end)
